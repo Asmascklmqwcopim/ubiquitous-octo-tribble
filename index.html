@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow — менеджер задач</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>📋 TaskFlow</h1>
+      <p class="subtitle">Итоговый проект по JavaScript DOM</p>
+    </header>
+
+    <main class="container">
+      <form id="task-form" class="task-form" autocomplete="off">
+        <input
+          type="text"
+          id="task-input"
+          placeholder="Что нужно сделать?"
+          maxlength="120"
+          required
+        />
+        <select id="task-priority" aria-label="Приоритет">
+          <option value="low">Низкий</option>
+          <option value="medium" selected>Средний</option>
+          <option value="high">Высокий</option>
+        </select>
+        <button type="submit">Добавить</button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Фильтры">
+          <button class="filter-btn active" data-filter="all">Все</button>
+          <button class="filter-btn" data-filter="active">Активные</button>
+          <button class="filter-btn" data-filter="done">Выполненные</button>
+        </div>
+        <input type="search" id="search" placeholder="🔍 Поиск..." />
+        <button id="clear-done" class="danger">Очистить выполненные</button>
+      </div>
+
+      <p id="stats" class="stats"></p>
+
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-msg" class="empty">Задач пока нет — добавьте первую! 🎉</p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
